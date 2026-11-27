@@ -2,6 +2,14 @@
 
 BookHaven is a modern, responsive online bookstore developed using React and Vite. It provides a user-friendly shopping experience where customers can browse books, search by title or author, filter categories, manage their shopping cart and complete a simulated checkout process.
 
+## 🌐 Live Demo
+
+Visit the live BookHaven Online Bookstore:
+
+[BookHaven - Live Website](https://bookhaven-online-bookstore.vercel.app/)
+
+Hosted on Vercel with continuous deployment through GitHub.
+
 ## 🎯 Project Objective
 
 The objective of this project is to develop an interactive and responsive e-commerce frontend while applying modern web development concepts, component-based architecture, state management and client-side routing.
@@ -30,6 +38,7 @@ The objective of this project is to develop an interactive and responsive e-comm
 
 | Technology | Purpose |
 |---|---|
+| Vercel | Website hosting and deployment |
 | React | Frontend development |
 | Vite | Development server and production build |
 | JavaScript | Application functionality |
@@ -58,9 +67,11 @@ online-bookstore/
 │   ├── App.css
 │   ├── index.css
 │   └── main.jsx
+├── .gitignore
 ├── index.html
 ├── package.json
 ├── README.md
+├── vercel.json
 └── vite.config.js
 ```
 
@@ -132,6 +143,8 @@ Through this project, I developed practical experience in:
 - Responsive web design
 - Browser localStorage
 - Git and GitHub version control
+- Production build and website deployment using Vercel
+- GitHub-based continuous deployment
 
 ## 🔮 Future Enhancements
 
@@ -147,7 +160,7 @@ Through this project, I developed practical experience in:
 
 ## ⚠️ Project Limitations
 
-This project is a frontend demonstration developed for educational . It does not process real payments, store customer orders in a database or provide actual book delivery services.
+This project is a frontend demonstration developed for educational and learning purposes. It does not process real payments, store customer orders in a database or provide actual book delivery services.
 
 ## 👩‍💻 Developer
 
