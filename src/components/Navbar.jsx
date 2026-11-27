@@ -16,7 +16,8 @@ function Navbar({ cartCount }) {
 </Link>
         <Link to="/books">Books</Link>
         <Link to="/#categories">Categories</Link>
-        <Link to="/#footer">About</Link>
+        <Link to="/#about">About</Link>
+<Link to="/#contact">Contact</Link>
       </div>
 
       <Link to="/cart" className="cart-button">

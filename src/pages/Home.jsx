@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import BookCard from '../components/BookCard'
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 
 // Sample book information
 const books = [
@@ -61,12 +61,28 @@ function Home({ cartCount, onAddToCart }) {
 
   
   const [search, setSearch] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filteredBooks = books.filter((book) =>
+  const filteredBooks = books.filter((book) => {
+
+  const matchesSearch =
     book.title.toLowerCase().includes(search.toLowerCase()) ||
-    book.author.toLowerCase().includes(search.toLowerCase())
-  )
+    book.author.toLowerCase().includes(search.toLowerCase());
 
+  const matchesCategory =
+    selectedCategory === 'All' ||
+    book.category === selectedCategory;
+
+  return matchesSearch && matchesCategory;
+});
+function handleCategoryClick(category) {
+  setSelectedCategory(category);
+  setSearch('');
+
+  document.getElementById('books')?.scrollIntoView({
+    behavior: 'smooth'
+  });
+}
  
   return (
     <>
@@ -123,24 +139,43 @@ function Home({ cartCount, onAddToCart }) {
             </div>
           </div>
 
-          <div className="category-list">
-            {['Fiction', 'Technology', 'Business', 'Science'].map(
-              (category) => (
-                <a href="#books" className="category-item" key={category}>
-                  <span>📖</span>
-                  <strong>{category}</strong>
-                  <span className="category-arrow">→</span>
-                </a>
-              )
-            )}
-          </div>
+         <div className="category-list">
+  {['All', 'Fiction', 'Business', 'Self Development'].map(
+    (category) => (
+      <button
+        type="button"
+        className={`category-item ${
+          selectedCategory === category ? 'active-category' : ''
+        }`}
+        key={category}
+        onClick={() => handleCategoryClick(category)}
+      >
+        <span>
+          {category === 'All' ? '📚' :
+           category === 'Fiction' ? '📖' :
+           category === 'Business' ? '💼' : '💡'}
+        </span>
+
+        <strong>
+          {category === 'All' ? 'All Books' : category}
+        </strong>
+
+        <span className="category-arrow">→</span>
+      </button>
+    )
+  )}
+</div>
         </section>
 
         <section className="featured-books" id="books">
           <div className="section-heading">
             <div>
               <span className="eyebrow">HANDPICKED FOR YOU</span>
-              <h2>Featured Books</h2>
+              <h2>
+  {selectedCategory === 'All'
+    ? 'Featured Books'
+    : `${selectedCategory} Books`}
+</h2>
               <p>Find something wonderful to read today.</p>
             </div>
           </div>
@@ -170,10 +205,47 @@ function Home({ cartCount, onAddToCart }) {
       </main>
 
       <footer id="footer" className="footer">
-        <h2>BookHaven 📚</h2>
-        <p>Every book opens a new world.</p>
-        <p>© 2026 BookHaven. All rights reserved.</p>
-      </footer>
+
+  <div className="footer-content">
+
+    {/* About Us */}
+    <div className="footer-section" id="about">
+      <h2>BookHaven 📚</h2>
+      <p>
+        BookHaven is an online bookstore designed for
+        passionate readers. Discover inspiring stories,
+        explore new ideas and find your next favourite book.
+      </p>
+      <p>Every book opens a new world.</p>
+    </div>
+
+    {/* Quick Links */}
+    <div className="footer-section">
+      <h3>Quick Links</h3>
+
+      <Link to="/">Home</Link>
+      <Link to="/books">All Books</Link>
+      <Link to="/#categories">Categories</Link>
+      <Link to="/cart">Shopping Cart</Link>
+    </div>
+
+    {/* Contact Us */}
+    <div className="footer-section" id="contact">
+      <h3>Contact Us</h3>
+
+      <p>📍 Sri Lanka</p>
+      <p>✉️ Email: Coming soon</p>
+      <p>📞 Phone: Coming soon</p>
+    </div>
+
+  </div>
+
+  <div className="footer-bottom">
+    <p>© 2026 BookHaven. All rights reserved.</p>
+    <p>Designed with ❤️ for book lovers.</p>
+  </div>
+
+</footer>
     </>
   )
 }
